@@ -14,7 +14,7 @@ const assert = (cond, msg) => {
 const mdFiles = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.md'))
 assert(mdFiles.length === 10, `Expected 10 markdown guides, got ${mdFiles.length}`)
 
-const requiredRootFiles = ['index.html', '404.html', 'styles.css', 'sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'feed.xml', '_headers']
+const requiredRootFiles = ['index.html', '404.html', 'styles.css', 'sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'feed.xml', '_headers', '4f8e9c2a1b7d6e3f0a5c8b2d4e6f1a9c.txt']
 for (const file of requiredRootFiles) {
   const full = path.join(DIST_DIR, file)
   assert(fs.existsSync(full) && fs.statSync(full).size > 0, `Missing or empty dist/${file}`)

@@ -9,6 +9,7 @@ const ASSETS_DIR = path.join(__dirname, 'assets')
 const DIST_DIR = path.join(__dirname, 'dist')
 
 const GITHUB_URL = 'https://github.com/guowei-3399/dingtu-client'
+const INDEXNOW_KEY = '4f8e9c2a1b7d6e3f0a5c8b2d4e6f1a9c'
 const MAIN_DOWNLOAD_URL = 'https://dingtu.noyapi.cn/download?utm_source=docs&utm_medium=seo_guide&utm_campaign=docs_v1'
 const MAIN_DEMO_URL = 'https://dingtu.noyapi.cn/demo?utm_source=docs&utm_medium=seo_guide&utm_campaign=docs_v1'
 const MAIN_PRICING_URL = 'https://dingtu.noyapi.cn/pricing?utm_source=docs&utm_medium=seo_guide&utm_campaign=docs_v1'
@@ -720,11 +721,12 @@ function buildSite() {
   const feedXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n    <title>定途 Dingtu 指南与攻略站</title>\n    <link>${escapeXml(SITE_ORIGIN)}/</link>\n    <description>17 款 AI 工具多账号切换、多开隔离与环境最佳实践</description>\n    <language>zh-CN</language>\n${rssItems}\n  </channel>\n</rss>\n`
   fs.writeFileSync(path.join(DIST_DIR, 'feed.xml'), feedXml, 'utf8')
 
-  // 8. Generate Cloudflare Pages _headers
+  // 8. Generate Cloudflare Pages _headers and IndexNow verification key file
   const headersContent = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`
   fs.writeFileSync(path.join(DIST_DIR, '_headers'), headersContent, 'utf8')
+  fs.writeFileSync(path.join(DIST_DIR, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`, 'utf8')
 
-  console.log(`Built ${guides.length} guides + index + 404 + sitemap.xml + robots.txt + llms.txt + llms-full.txt + feed.xml -> ${DIST_DIR}`)
+  console.log(`Built ${guides.length} guides + index + 404 + sitemap.xml + robots.txt + llms.txt + llms-full.txt + feed.xml + IndexNow key -> ${DIST_DIR}`)
 }
 
 buildSite()
