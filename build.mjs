@@ -310,6 +310,7 @@ function renderLayout({ title, description, keywords, canonicalUrl, ogType, ogIm
   <meta name="description" content="${escapeHtml(description)}" />
   <meta name="keywords" content="${escapeHtml(keywords)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="google-site-verification" content="hehvUAt14RsjiPxZ1jHi9Br7PUQYoIf7LIsjlqjOdS4" />
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
   <link rel="icon" type="image/svg+xml" href="/assets/dingtu-favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="定途技术与使用指南 RSS" href="/feed.xml" />
@@ -725,6 +726,7 @@ function buildSite() {
   const headersContent = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n`
   fs.writeFileSync(path.join(DIST_DIR, '_headers'), headersContent, 'utf8')
   fs.writeFileSync(path.join(DIST_DIR, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`, 'utf8')
+  fs.writeFileSync(path.join(DIST_DIR, 'google20d20c1c57b1ea47.html'), 'google-site-verification: google20d20c1c57b1ea47.html\n', 'utf8')
 
   console.log(`Built ${guides.length} guides + index + 404 + sitemap.xml + robots.txt + llms.txt + llms-full.txt + feed.xml + IndexNow key -> ${DIST_DIR}`)
 }
