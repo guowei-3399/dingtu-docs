@@ -30,7 +30,7 @@ function collectHtml(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) collectHtml(full)
-    else if (entry.name.endsWith('.html')) htmlFiles.push(full)
+    else if (entry.name.endsWith('.html') && !/^google[a-f0-9]+\.html$/i.test(entry.name)) htmlFiles.push(full)
   }
 }
 collectHtml(DIST_DIR)
