@@ -12,7 +12,7 @@ const assert = (cond, msg) => {
 }
 
 const mdFiles = fs.readdirSync(CONTENT_DIR).filter(f => f.endsWith('.md'))
-assert(mdFiles.length === 10, `Expected 10 markdown guides, got ${mdFiles.length}`)
+assert(mdFiles.length >= 15, `Expected at least 15 markdown guides, got ${mdFiles.length}`)
 
 const requiredRootFiles = ['index.html', '404.html', 'styles.css', 'sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'feed.xml', '_headers', '4f8e9c2a1b7d6e3f0a5c8b2d4e6f1a9c.txt']
 for (const file of requiredRootFiles) {
@@ -34,7 +34,7 @@ function collectHtml(dir) {
   }
 }
 collectHtml(DIST_DIR)
-assert(htmlFiles.length === 12, `Expected 12 HTML pages (index + 404 + 10 guides), got ${htmlFiles.length}`)
+assert(htmlFiles.length === mdFiles.length + 2, `Expected ${mdFiles.length + 2} HTML pages (index + 404 + ${mdFiles.length} guides), got ${htmlFiles.length}`)
 
 const forbiddenPatterns = [
   /\bTODO\b/i,
@@ -87,7 +87,7 @@ for (const htmlPath of htmlFiles) {
 
 // Verify every guide slug is listed in sitemap.xml and llms.txt
 const guideDirs = fs.readdirSync(path.join(DIST_DIR, 'guides'))
-assert(guideDirs.length === 10, `Expected 10 guide output directories, got ${guideDirs.length}`)
+assert(guideDirs.length === mdFiles.length, `Expected ${mdFiles.length} guide output directories, got ${guideDirs.length}`)
 for (const slug of guideDirs) {
   assert(sitemap.includes(`/guides/${slug}/`), `sitemap.xml missing /guides/${slug}/`)
   assert(llmsTxt.includes(`/guides/${slug}/index.md`), `llms.txt missing /guides/${slug}/index.md`)
